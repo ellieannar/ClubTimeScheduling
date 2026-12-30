@@ -10,10 +10,12 @@ from PySide6.QtWidgets import (
     QGroupBox,
     QFileDialog,
     QHBoxLayout,
-    QSpinBox
+    QSpinBox,
+    QCheckBox,
+    QLineEdit
 )
 
-from scheduler import read_club_file, CLUB_TYPE, print_duplicate_campers, settings
+from scheduler import read_club_file, CLUB_TYPE, settings, sort_campers
 
 
 class MainWindow(QWidget):
@@ -39,9 +41,14 @@ class MainWindow(QWidget):
 
     def generate_reports(self):
         print("Generate reports clicked")
+        settings.leadership_lists = self.leadership_checkbox.isChecked()
+        settings.counselor_lists = self.counselor_checkbox.isChecked()
+        settings.store_lists = self.store_checkbox.isChecked()
         settings.gokart_capacity = self.gokart_capacity.value()
         settings.lasertag_capacity = self.lasertag_capacity.value()
-        print_duplicate_campers(self)
+
+        # logic
+        sort_campers(self)
 
     def __init__(self):
         super().__init__()
@@ -118,6 +125,22 @@ class MainWindow(QWidget):
         settings_layout.addWidget(QLabel("Laser Tag Capacity"))
         settings_layout.addWidget(self.lasertag_capacity)
 
+        # Clubs
+        self.clubtime_inputs = []
+
+        for i, default_text in enumerate(settings.club_times, start=1):
+            row = QHBoxLayout()
+
+            row.addWidget(QLabel(f"Club {i} Label"))
+
+            input_box = QLineEdit(default_text)
+            row.addWidget(input_box)
+
+            settings_layout.addLayout(row)
+
+            self.clubtime_inputs.append(input_box)
+
+
         settings_group.setLayout(settings_layout)
 
         # =========================
@@ -127,6 +150,29 @@ class MainWindow(QWidget):
         output_layout = QVBoxLayout()
 
         output_layout.addWidget(QLabel("Output folder and options will go here."))
+
+        self.leadership_list_row = QHBoxLayout()
+        self.counselor_list_row = QHBoxLayout()
+        self.store_list_row = QHBoxLayout()
+
+        self.leadership_checkbox = QCheckBox("Leadership & Club Leader List")
+        self.leadership_checkbox.setChecked(True)
+
+        self.leadership_list_row.addWidget(self.leadership_checkbox)
+
+        self.counselor_checkbox = QCheckBox("Counselor Lists")
+        self.counselor_checkbox.setChecked(True)
+
+        self.counselor_list_row.addWidget(self.counselor_checkbox)
+
+        self.store_checkbox = QCheckBox("Store and Snak Shak Lists")
+        self.store_checkbox.setChecked(True)
+
+        self.store_list_row.addWidget(self.store_checkbox)
+
+        output_layout.addLayout(self.leadership_list_row)
+        output_layout.addLayout(self.counselor_list_row)
+        output_layout.addLayout(self.store_list_row)
 
         output_group.setLayout(output_layout)
 
