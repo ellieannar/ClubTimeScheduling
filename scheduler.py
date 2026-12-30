@@ -332,6 +332,8 @@ def sort_and_finalize(self):
         settings.sorted_lasertag_clubs[clubtime] = sorted_cabins
 
     # Generate reports
+    self.generated_reports = []
+
     reports.generate_leadership_gokart_file(self)
     reports.generate_counselor_gokart_file(self)
     reports.generate_store_gokart_file(self)

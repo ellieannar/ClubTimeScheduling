@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from openpyxl.utils import get_column_letter
 from openpyxl.workbook import Workbook
 from openpyxl.styles import Font, Alignment, Border, Side
@@ -6,6 +8,7 @@ from openpyxl.worksheet.pagebreak import Break
 from settings import settings
 
 # TODO: Determine lasertag and gokart colors
+
 
 def get_sorted_cabins(clubs):
     all_cabins = []
@@ -172,7 +175,9 @@ def generate_store_gokart_file(self):
 
             ws.column_dimensions[column_letter].width = max_length
 
-    wb.save("GoKartStore.xlsx")
+    filename = Path("GoKartStore.xlsx")
+    wb.save(filename)
+    self.generated_reports.append(filename)
 
 
 def generate_store_lasertag_file(self):
@@ -320,7 +325,9 @@ def generate_store_lasertag_file(self):
 
             ws.column_dimensions[column_letter].width = max_length
 
-    wb.save("LaserTagStore.xlsx")
+    filename = Path("LaserTagStore.xlsx")
+    wb.save(filename)
+    self.generated_reports.append(filename)
 
 
 def generate_counselor_gokart_file(self):
@@ -436,7 +443,10 @@ def generate_counselor_gokart_file(self):
 
         ws.column_dimensions[column_letter].width = max_length
     print("Did it")
-    wb.save("GoKartCounselors.xlsx")
+
+    filename = Path("GoKartCounselors.xlsx")
+    wb.save(filename)
+    self.generated_reports.append(filename)
 
 
 def generate_counselor_lasertag_file(self):
@@ -552,7 +562,10 @@ def generate_counselor_lasertag_file(self):
 
         ws.column_dimensions[column_letter].width = max_length
     print("Did it")
-    wb.save("LaserTagCounselors.xlsx")
+
+    filename = Path("LaserTagCounselors.xlsx")
+    wb.save(filename)
+    self.generated_reports.append(filename)
 
 
 def generate_leadership_gokart_file(self):
@@ -678,7 +691,9 @@ def generate_leadership_gokart_file(self):
 
         ws.column_dimensions[column_letter].width = max_length
 
-    wb.save("GoKartLeadership.xlsx")
+    filename = Path("GoKartLeadership.xlsx")
+    wb.save(filename)
+    self.generated_reports.append(filename)
 
 
 def generate_leadership_lasertag_file(self):
@@ -804,4 +819,6 @@ def generate_leadership_lasertag_file(self):
 
         ws.column_dimensions[column_letter].width = max_length
 
-    wb.save("LaserTagLeadership.xlsx")
+    filename = Path("LaserTagLeadership.xlsx")
+    wb.save(filename)
+    self.generated_reports.append(filename)
